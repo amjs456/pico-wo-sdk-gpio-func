@@ -9,7 +9,6 @@
 #define SIO_GPIO_OE_SET_OFFSET 0x024
 #define SIO_GPIO_OE_CLR_OFFSET 0x028
 #define SIO_GPIO_OUT_SET_OFFSET 0x014u
-#define SIO_GPIO_OE_SET_25 (1u << 25)
 #define GPIO25 (1u << 25)
 #define GPIO16 (1u <<16 )
 
@@ -22,7 +21,7 @@ int main(){
     *gpio16_ctrl = 5;
 
     volatile uint32_t *sio_gpio_oe_set = (volatile uint32_t *)(SIO_BASE + SIO_GPIO_OE_SET_OFFSET);
-    *sio_gpio_oe_set = SIO_GPIO_OE_SET_25;
+    *sio_gpio_oe_set = GPIO25;
 
     volatile uint32_t *sio_gpio_in = (volatile uint32_t *)(SIO_BASE + SIO_GPIO_IN_OFFSET);
     
@@ -31,7 +30,7 @@ int main(){
 
 
     while(true){
-        *sio_gpio_oe_set = SIO_GPIO_OE_SET_25;
+        *sio_gpio_oe_set = GPIO25;
         if((*sio_gpio_in & GPIO16) == GPIO16 ){
             *sio_gpio_out_clr = GPIO25;
         } else {
